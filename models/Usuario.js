@@ -1,0 +1,19 @@
+// models/Usuario.js
+import mongoose from "mongoose";
+
+const UsuarioSchema = new mongoose.Schema(
+  {
+    nombre:   { type: String, required: true, trim: true },
+    email:    { type: String, required: true, unique: true, lowercase: true, trim: true },
+    password: { type: String, required: true },
+    rol:      { type: String, enum: ["admin", "user"], default: "user" },
+  },
+  { timestamps: true }
+);
+
+// Evita OverwriteModelError en recargas de nodemon:
+export default mongoose.models.Usuario || mongoose.model("Usuario", UsuarioSchema);
+
+
+
+
